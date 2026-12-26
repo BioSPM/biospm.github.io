@@ -55,6 +55,7 @@ footer{background:var(--deep);color:#fff;padding-block:22px}footer p{margin:0}
 <g fill="#5fe0a8"><circle cx="318" cy="88" r="17"/><circle cx="162" cy="384" r="15"/><circle cx="300" cy="400" r="12"/></g>
 </svg></div></header>
 <main class="w">
+<div id="daftar" hidden></div>
 <section id="asas"><h2>Asas Biologi</h2><p>Tingkatan 4, Bab 2 hingga Bab 7</p><ul></ul></section>
 <section id="fisio"><h2>Fisiologi Manusia dan Haiwan</h2><p>Tingkatan 4, Bab 8 hingga Bab 15</p><ul></ul></section>
 <noscript><p>Sila hidupkan JavaScript untuk melihat senarai bab.</p></noscript>
@@ -83,4 +84,4 @@ const kad=([n,t,q,k])=>{const j=Math.min(jawab(k),q);return `<li><a href="bab${n
 const lukis=()=>{document.querySelector('#asas ul').innerHTML=B.filter(b=>b[0]<8).map(kad).join('');document.querySelector('#fisio ul').innerHTML=B.filter(b=>b[0]>7).map(kad).join('')};
 lukis();addEventListener('pageshow',e=>{if(e.persisted)lukis()});
 }
-</script></body></html>
+</script><script src="pelajar.js"></script></body></html>

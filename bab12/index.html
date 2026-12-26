@@ -114,7 +114,7 @@ function result(){
  const n=s.a.filter((v,i)=>v===Q[i].k).length,p=Math.round(n/Q.length*100);
  $('res').innerHTML=`<p class="big">${n}/${Q.length}</p><h2 tabindex="-1">${n===Q.length?'Semua betul. Syabas!':p>=75?'Bagus! Sedikit lagi untuk markah penuh.':p>=50?'Separuh jalan. Ulang soalan yang salah.':'Baca semula penerangan, kemudian cuba lagi.'}</h2><p>Markah anda ${p}%.</p><div class="act">${n<Q.length?'<button class="btn p" id="wrong">Ulang soalan yang salah</button>':''}<button class="btn" id="again">Mula semula</button></div><ul class="rev">${Q.map((q,i)=>{const ok=s.a[i]===q.k;return `<li><button class="op ${ok?'ok':'no'}" data-n="${i}"><b class="l">${i+1}</b><span>${q.q}<em>${ok?`Betul: ${L[q.k]}`:`Anda pilih ${L[s.a[i]]}, jawapan ${L[q.k]}`}</em></span></button></li>`}).join('')}</ul>`;
 }
-function pick(n){if(s.r||s.a[s.i]!==null||!Q[s.i].o[n])return;s.a[s.i]=n;if(left()<0)s.seen=false;draw();$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
+function pick(n){if(s.r||s.a[s.i]!==null||!Q[s.i].o[n])return;s.a[s.i]=n;if(left()<0)s.seen=false;draw();if(left()<0)window.hantarMarkah?.(s.a,Q.map(q=>q.k));$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
 function go(n){s.i=n;s.r=false;draw(true)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -133,4 +133,4 @@ const start=d=>{if(!good(d)){try{d=JSON.parse(localStorage.getItem(KEY))}catch{d
 const h=window.claude?.hot;h?.snapshot?.(()=>s);
 h?.ready?h.ready(start):start(h?.data);
 }
-</script></body></html>
+</script><script src="../pelajar.js"></script></body></html>
