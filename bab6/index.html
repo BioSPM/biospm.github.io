@@ -56,11 +56,12 @@ header button:focus-visible{outline-color:#fff}
 .rev{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .rev button{height:100%}
 @media(max-width:480px){.op img{height:140px}.ops.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.ops.pic .op{flex-direction:column;align-items:stretch;padding:10px}.ops.pic .op b.l{align-self:start}}
+.menu{display:inline-flex;align-items:center;min-height:44px;color:#ffc9d6;font-weight:700}.menu:focus-visible{outline:3px solid #fff;outline-offset:3px}a.btn{text-decoration:none;display:inline-flex;align-items:center}a.btn:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
 </style></head><body>
-<header><div class="w"><h1>Kuiz pembahagian sel</h1><nav id="nav" aria-label="Soalan"></nav></div></header>
+<header><div class="w"><div><a class="menu" href="../">Menu utama</a><h1>Kuiz pembahagian sel</h1></div><nav id="nav" aria-label="Soalan"></nav></div></header>
 <main class="w">
 <section id="quiz"><div id="q"></div><div id="fb" role="status" hidden></div>
-<div class="act"><button class="btn" id="prev">Sebelum</button><button class="btn p" id="next">Seterusnya</button></div></section>
+<div class="act"><button class="btn" id="prev">Sebelum</button><button class="btn p" id="next">Seterusnya</button><a class="btn" href="../">Menu utama</a></div></section>
 <section id="res" hidden></section>
 </main>
 <script>
@@ -108,7 +109,7 @@ function draw(focus){
 }
 function result(){
  const n=s.a.filter((v,i)=>v===Q[i].k).length,p=Math.round(n/Q.length*100);
- $('res').innerHTML=`<p class="big">${n}/${Q.length}</p><h2 tabindex="-1">${n===Q.length?'Semua betul. Syabas!':n>=6?'Bagus! Sedikit lagi untuk markah penuh.':n>=4?'Separuh jalan. Ulang soalan yang salah.':'Baca semula penerangan, kemudian cuba lagi.'}</h2><p>Markah anda ${p}%.</p><div class="act">${n<Q.length?'<button class="btn p" id="wrong">Ulang soalan yang salah</button>':''}<button class="btn" id="again">Mula semula</button></div><ul class="rev">${Q.map((q,i)=>{const ok=s.a[i]===q.k;return `<li><button class="op ${ok?'ok':'no'}" data-n="${i}"><b class="l">${i+1}</b><span>${q.q}<em>${ok?`Betul: ${L[q.k]}`:`Anda pilih ${L[s.a[i]]}, jawapan ${L[q.k]}`}</em></span></button></li>`}).join('')}</ul>`;
+ $('res').innerHTML=`<p class="big">${n}/${Q.length}</p><h2 tabindex="-1">${n===Q.length?'Semua betul. Syabas!':n>=6?'Bagus! Sedikit lagi untuk markah penuh.':n>=4?'Separuh jalan. Ulang soalan yang salah.':'Baca semula penerangan, kemudian cuba lagi.'}</h2><p>Markah anda ${p}%.</p><div class="act">${n<Q.length?'<button class="btn p" id="wrong">Ulang soalan yang salah</button>':''}<button class="btn" id="again">Mula semula</button><a class="btn" href="../">Menu utama</a></div><ul class="rev">${Q.map((q,i)=>{const ok=s.a[i]===q.k;return `<li><button class="op ${ok?'ok':'no'}" data-n="${i}"><b class="l">${i+1}</b><span>${q.q}<em>${ok?`Betul: ${L[q.k]}`:`Anda pilih ${L[s.a[i]]}, jawapan ${L[q.k]}`}</em></span></button></li>`}).join('')}</ul>`;
 }
 function pick(n){if(s.r||s.a[s.i]!==null||!Q[s.i].o[n])return;s.a[s.i]=n;if(left()<0)s.seen=false;draw();if(left()<0)window.hantarMarkah?.(s.a,Q.map(q=>q.k));$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
 function go(n){s.i=n;s.r=false;draw(true)}
