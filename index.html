@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
 <title>Koleksi Soalan Percubaan Biologi Kertas 1 SPM by Sifu Syawal</title>
-<meta name="description" content="Kuiz interaktif Biologi Tingkatan 4 dan Tingkatan 5, Bab 1 hingga Bab 21. Pilih bab, jawab soalan objektif dan baca penerangan bagi setiap jawapan.">
+<meta name="description" content="Kuiz interaktif Biologi Tingkatan 4 dan Tingkatan 5, Bab 1 hingga Bab 22. Pilih bab, jawab soalan objektif dan baca penerangan bagi setiap jawapan.">
 <meta property="og:title" content="Koleksi Soalan Percubaan Biologi Kertas 1 SPM by Sifu Syawal">
-<meta property="og:description" content="Kuiz interaktif Biologi Tingkatan 4 dan Tingkatan 5, Bab 1 hingga Bab 21.">
+<meta property="og:description" content="Kuiz interaktif Biologi Tingkatan 4 dan Tingkatan 5, Bab 1 hingga Bab 22.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://biospm.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff9ab5'/%3E%3Ccircle cx='18' cy='15' r='7' fill='%234a1a5e'/%3E%3C/svg%3E">
@@ -58,7 +58,7 @@ footer{background:var(--deep);color:#fff;padding-block:22px}footer p{margin:0}
 <div id="daftar" hidden></div>
 <section id="asas"><h2>Asas Biologi</h2><p>Tingkatan 4, Bab 1 hingga Bab 7</p><ul></ul></section>
 <section id="fisio"><h2>Fisiologi Manusia dan Haiwan</h2><p>Tingkatan 4, Bab 8 hingga Bab 15</p><ul></ul></section>
-<section id="tumbuhan"><h2>Tema 1: Fisiologi Tumbuhan Berbunga</h2><p>Tingkatan 5, Bab 16 hingga Bab 21</p><ul></ul></section>
+<section id="tumbuhan"><h2>Tema 1: Fisiologi Tumbuhan Berbunga</h2><p>Tingkatan 5, Bab 16 hingga Bab 22</p><ul></ul></section>
 <noscript><p>Sila hidupkan JavaScript untuk melihat senarai bab.</p></noscript>
 </main>
 <footer><p class="w">Koleksi Soalan Percubaan Biologi Kertas 1 SPM by Sifu Syawal</p></footer>
@@ -86,7 +86,8 @@ const B=[
 [18,'Nutrisi dalam Tumbuhan',8,'kuiz-nutrisi-tumbuhan-1'],
 [19,'Pengangkutan dalam Tumbuhan',8,'kuiz-pengangkutan-tumbuhan-1'],
 [20,'Gerak Balas dalam Tumbuhan',8,'kuiz-gerak-balas-tumbuhan-1'],
-[21,'Pembiakan Seks dalam Tumbuhan Berbunga',8,'kuiz-pembiakan-tumbuhan-1']];
+[21,'Pembiakan Seks dalam Tumbuhan Berbunga',8,'kuiz-pembiakan-tumbuhan-1'],
+[22,'Penyesuaian Tumbuhan pada Habitat',7,'kuiz-penyesuaian-tumbuhan-1']];
 const jawab=k=>{try{return JSON.parse(localStorage.getItem(k)).a.filter(v=>v!==null).length}catch{return 0}};
 const kad=([n,t,q,k])=>{const j=Math.min(jawab(k),q);return `<li><a href="bab${n}/"><span class="n"><small>Bab</small>${n}</span><span><b>${t}</b><span${j===q?' class="done"':''}>${j===q?`Selesai, ${q} soalan`:j?`${j} daripada ${q} soalan dijawab`:`${q} soalan`}</span></span></a></li>`};
 const lukis=()=>{document.querySelector('#asas ul').innerHTML=B.filter(b=>b[0]<8).map(kad).join('');document.querySelector('#fisio ul').innerHTML=B.filter(b=>b[0]>7&&b[0]<16).map(kad).join('');document.querySelector('#tumbuhan ul').innerHTML=B.filter(b=>b[0]>15).map(kad).join('')};
